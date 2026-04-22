@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>La Table d'Or — Menu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@200;300;400&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --gold: #c9a84c;
+      --gold-light: #e8d4a0;
+      --cream: #faf6ef;
+      --dark: #1a1410;
+      --brown: #2e1f0e;
+      --muted: #7a6a55;
+      --rule: #d4b87a;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--cream);
+      color: var(--dark);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Background texture ── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        radial-gradient(ellipse at 20% 10%, rgba(201,168,76,.08) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 90%, rgba(201,168,76,.06) 0%, transparent 55%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .page-wrapper {
+      position: relative;
+      z-index: 1;
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 60px 40px 80px;
+    }
+
+    /* ── Header ── */
+    header {
+      text-align: center;
+      padding-bottom: 48px;
+      animation: fadeDown .9s ease both;
+    }
+
+    .ornament {
+      display: block;
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 200;
+      font-size: .72rem;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 7vw, 4.6rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: .04em;
+      color: var(--brown);
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .tagline {
+      margin-top: 14px;
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 200;
+      font-size: .8rem;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ── Dividers ── */
+    .rule {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 40px 0;
+    }
+    .rule::before, .rule::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(to right, transparent, var(--rule), transparent);
+    }
+    .rule-icon {
+      color: var(--gold);
+      font-size: 1.1rem;
+      line-height: 1;
+    }
+
+    /* ── Section ── */
+    .menu-section {
+      margin-bottom: 12px;
+      animation: fadeUp .7s ease both;
+    }
+    .menu-section:nth-child(1) { animation-delay: .15s; }
+    .menu-section:nth-child(2) { animation-delay: .30s; }
+    .menu-section:nth-child(3) { animation-delay: .45s; }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .section-label {
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 300;
+      font-size: .68rem;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    h2 {
+      font-size: 2rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--brown);
+      letter-spacing: .02em;
+    }
+
+    /* ── Menu items list ── */
+    ul.menu-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    ul.menu-list li {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      column-gap: 20px;
+      align-items: baseline;
+      padding: 18px 0;
+      border-bottom: 1px solid rgba(201,168,76,.2);
+      transition: background .25s;
+      position: relative;
+    }
+
+    ul.menu-list li:first-child { border-top: 1px solid rgba(201,168,76,.2); }
+
+    ul.menu-list li:hover::before {
+      content: '';
+      position: absolute;
+      inset: 0 -16px;
+      background: rgba(201,168,76,.04);
+      border-radius: 4px;
+    }
+
+    .item-info { grid-column: 1; }
+
+    .item-name {
+      font-size: 1.18rem;
+      font-weight: 600;
+      letter-spacing: .01em;
+      color: var(--brown);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .item-desc {
+      font-size: .95rem;
+      font-weight: 300;
+      font-style: italic;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .item-price {
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 300;
+      font-size: .88rem;
+      letter-spacing: .06em;
+      color: var(--gold);
+      white-space: nowrap;
+      align-self: start;
+      margin-top: 2px;
+    }
+
+    /* ── Footer / Contact link ── */
+    footer {
+      text-align: center;
+      margin-top: 60px;
+      animation: fadeUp .7s ease .6s both;
+    }
+
+    .contact-link {
+      display: inline-block;
+      font-family: 'Josefin Sans', sans-serif;
+      font-weight: 300;
+      font-size: .75rem;
+      letter-spacing: .35em;
+      text-transform: uppercase;
+      color: var(--brown);
+      text-decoration: none;
+      padding: 14px 36px;
+      border: 1px solid var(--rule);
+      position: relative;
+      overflow: hidden;
+      transition: color .35s;
+    }
+
+    .contact-link::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: var(--brown);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .35s ease;
+    }
+
+    .contact-link:hover { color: var(--cream); }
+    .contact-link:hover::before { transform: scaleX(1); }
+
+    .contact-link span { position: relative; z-index: 1; }
+
+    .footer-note {
+      margin-top: 24px;
+      font-size: .85rem;
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    /* ── Animations ── */
+    @keyframes fadeDown {
+      from { opacity: 0; transform: translateY(-24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 560px) {
+      .page-wrapper { padding: 40px 24px 60px; }
+      ul.menu-list li { grid-template-columns: 1fr; }
+      .item-price { margin-top: 6px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- ══ HEADER ══ -->
+  <header>
+    <span class="ornament">✦ Restaurant gastronomique ✦</span>
+    <h1><em>La</em> Table d'Or</h1>
+    <p class="tagline">Paris · Depuis 1987</p>
+  </header>
+
+  <!-- ══ ENTRÉES ══ -->
+  <div class="rule"><span class="rule-icon">❧</span></div>
+
+  <section class="menu-section">
+    <div class="section-header">
+      <span class="section-label">01</span>
+      <h2>Entrées</h2>
+    </div>
+    <ul class="menu-list">
+      <li>
+        <div class="item-info">
+          <span class="item-name">Velouté de homard breton</span>
+          <span class="item-desc">Bisque onctueuse, crème légère à l'estragon et quenelle de chair de homard</span>
+        </div>
+        <span class="item-price">18 €</span>
+      </li>
+      <li>
+        <div class="item-info">
+          <span class="item-name">Foie gras mi-cuit maison</span>
+          <span class="item-desc">Chutney de figues, brioche toastée et fleur de sel de Guérande</span>
+        </div>
+        <span class="item-price">22 €</span>
+      </li>
+      <li>
+        <div class="item-info">
+          <span class="item-name">Carpaccio de Saint-Jacques</span>
+          <span class="item-desc">Noix de Saint-Jacques marinées au citron vert, câpres et huile d'olive vierge extra</span>
+        </div>
+        <span class="item-price">19 €</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ══ PLATS PRINCIPAUX ══ -->
+  <div class="rule"><span class="rule-icon">❧</span></div>
+
+  <section class="menu-section">
+    <div class="section-header">
+      <span class="section-label">02</span>
+      <h2>Plats principaux</h2>
+    </div>
+    <ul class="menu-list">
+      <li>
+        <div class="item-info">
+          <span class="item-name">charwama</span>
+          <img src="/images/charwama.jpg" alt="charwama" style="width: 24px; height: 24px; vertical-align: middle; margin-left: 6px;">
+          <span class="item-desc">Tournedos de bœuf Angus, escalope de foie gras poêlée, sauce Périgueux aux truffes noires</span>
+        </div>
+        <span class="item-price">42 €</span>
+      </li>
+      <li>
+        <div class="item-info">
+          <span class="item-name">Panini</span>
+          <img src="/images/panini.jpg" alt="Panini" style="width: 24px; height: 24px; vertical-align: middle; margin-left: 6px;">
+          <span class="item-desc">Sole entière dorée au beurre noisette, câpres, persil plat et zeste de citron</span>
+        </div>
+        <span class="item-price">36 €</span>
+      </li>
+      <li>
+        <div class="item-info">
+          <span class="item-name">pizza</span>
+          <img src="/images/pizza.jpg" alt="pizza" style="width: 24px; height: 24px; vertical-align: middle; margin-left: 6px;">
+          <span class="item-desc">Arborio crémeux, cèpes et girolles sautés, parmesan vieilli 36 mois, huile de truffe blanche</span>
+        </div>
+        <span class="item-price">28 €</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ══ DESSERTS ══ -->
+  <div class="rule"><span class="rule-icon">❧</span></div>
+
+  <section class="menu-section">
+    <div class="section-header">
+      <span class="section-label">03</span>
+      <h2>Desserts</h2>
+    </div>
+    <ul class="menu-list">
+      <li>
+        <div class="item-info">
+          <span class="item-name">Soufflé au Grand Marnier</span>
+          <span class="item-desc">Soufflé chaud à l'orange et Grand Marnier, crème anglaise à la vanille de Madagascar</span>
+        </div>
+        <span class="item-price">14 €</span>
+      </li>
+      <li>
+        <div class="item-info">
+          <span class="item-name">Tarte Tatin revisitée</span>
+          <span class="item-desc">Pommes caramélisées sur pâte feuilletée inversée, glace au calvados</span>
+        </div>
+        <span class="item-price">12 €</span>
+      </li>
+      <li>
+        <div class="item-info">
+          <span class="item-name">Baba au rhum traditionnel</span>
+          <span class="item-desc">Savarin imbibé au rhum vieux, chantilly légère, suprêmes d'agrumes</span>
+        </div>
+        <span class="item-price">13 €</span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <div class="rule"><span class="rule-icon">❧</span></div>
+
+  <footer>
+    <a href="contact.html" class="contact-link"><span>Nous contacter</span></a>
+    <p class="footer-note">Réservations recommandées · Tous nos plats sont préparés avec des produits frais et de saison</p>
+  </footer>
+
+</div>
+</body>
+</html>
